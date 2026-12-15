@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cash Flow Minimizer | Launching...</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #090d16;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .loader {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="loader">Launching Cash Flow Minimizer...</div>
+  <script>
+    (function () {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 450);
+
+      fetch('http://127.0.0.1:5000/api/auth/me', { signal: controller.signal })
+        .then(res => {
+          clearTimeout(timer);
+          if (res.ok || res.status === 401) {
+            window.location.replace('http://127.0.0.1:5000/');
+          } else {
+            window.location.replace('/templates/index.html');
+          }
+        })
+        .catch(() => {
+          clearTimeout(timer);
+          window.location.replace('/templates/index.html');
+        });
+    })();
+  </script>
+</body>
+</html>

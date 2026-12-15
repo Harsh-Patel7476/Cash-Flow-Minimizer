@@ -1,0 +1,38 @@
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python Bytecode & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Local SQLite Database & Runtime State
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded Receipts & User Media
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Environment Secrets
+.env
+.env.local
+
+# IDE / OS Files
+.vscode/*
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+*.log
