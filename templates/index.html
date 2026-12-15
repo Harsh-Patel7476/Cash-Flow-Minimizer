@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cash Flow Minimizer | Intelligent Debt Settlement Platform</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="window.app && window.app.toggleMobileSidebar(false)"></div>
+
+  <div class="app-shell">
+    <!-- ================================================================== -->
+    <!-- LEFT SIDEBAR NAVIGATION                                            -->
+    <!-- ================================================================== -->
+    <aside id="appSidebar" class="app-sidebar">
+      <div>
+        <!-- Brand -->
+        <div class="sidebar-brand">
+          <div class="brand-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 3l4 4-4 4"/>
+              <path d="M3 7h18"/>
+              <path d="M7 21l-4-4 4-4"/>
+              <path d="M21 17H3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">Cash Flow Minimizer</div>
+            <div class="brand-tag">DSA Debt Settlement</div>
+          </div>
+        </div>
+
+        <!-- Active Group Switcher -->
+        <div class="sidebar-section-label">Active Group</div>
+        <div class="sidebar-group-box">
+          <select id="groupSelector" class="form-select" style="width: 100%; font-weight: 600;">
+            <option value="">Loading groups...</option>
+          </select>
+          <div class="sidebar-group-actions">
+            <button id="openNewGroupModalBtn" class="btn btn-primary btn-sm">+ New Group</button>
+            <button id="openJoinGroupModalBtn" class="btn btn-secondary btn-sm">Join Code</button>
+          </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <div class="sidebar-section-label">Workspace</div>
+        <nav class="sidebar-nav">
+          <button class="nav-tab-btn active" data-tab="tab-overview" data-title="Overview & Analytics">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <span>Overview</span>
+          </button>
+
+          <button class="nav-tab-btn" data-tab="tab-expenses" data-title="Expenses Ledger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>Expenses</span>
+            <span class="nav-pill-count" id="navExpenseCount">0</span>
+          </button>
+
+          <button class="nav-tab-btn" data-tab="tab-visualizer" data-title="Interactive Debt Graph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span>Debt Graph</span>
+          </button>
+
+          <button class="nav-tab-btn" data-tab="tab-studio" data-title="DSA Algorithm Studio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Algorithm Studio</span>
+          </button>
+
+          <button class="nav-tab-btn" data-tab="tab-benchmark" data-title="Algorithm Benchmarks">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Benchmarks</span>
+          </button>
+
+          <button class="nav-tab-btn" data-tab="tab-settlements" data-title="Settlement Action Center">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span>Settlements</span>
+            <span class="nav-pill-count" id="navSettlementCount">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: User & System -->
+      <div class="sidebar-footer">
+        <div class="user-card-mini">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);">Viewing As</span>
+            <button id="themeToggleBtn" class="btn btn-secondary btn-sm" style="padding: 2px 7px; font-size: 11px;" title="Toggle Light/Dark Theme">Theme</button>
+          </div>
+          <select id="userSelector" class="form-select" style="width: 100%;">
+            <option value="">Select member...</option>
+          </select>
+          <button id="openAuthModalBtn" class="btn btn-secondary btn-sm" style="width: 100%;">Account &amp; Profile</button>
+        </div>
+
+        <button id="connectionStatusPill" class="connection-status-pill" onclick="window.app && window.app.showBackendInfo()">
+          <span class="status-dot"></span>
+          <span id="connectionStatusText">Connecting...</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ================================================================== -->
+    <!-- MAIN WORKSPACE AREA                                                -->
+    <!-- ================================================================== -->
+    <div class="app-main">
+      <!-- Sticky Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="mobile-menu-btn" onclick="window.app && window.app.toggleMobileSidebar(true)" aria-label="Open menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-heading" id="activeViewTitle">Overview &amp; Analytics</h1>
+            <div class="page-meta">
+              <span id="topbarGroupName">Select or create a group</span>
+              <span>&bull;</span>
+              <span id="groupMemberCountBadge">0 members</span>
+              <span>&bull;</span>
+              <button id="copyInviteCodeBtn" class="kpi-badge badge-neutral" style="cursor: pointer;" title="Click to copy group invite code">
+                Invite: <span id="groupInviteCodeText" class="mono">---</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="openCopilotBtn" class="btn btn-secondary btn-sm" title="Ask AI Financial Copilot what to do next">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.5L18.5 9.4l-4.6 1.9L12 16l-1.9-4.7L5.5 9.4l4.6-1.9z"/><path d="M19 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg>
+            AI Copilot
+          </button>
+          <button id="exportCsvBtn" class="btn btn-secondary btn-sm" title="Export Expenses to CSV">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            CSV
+          </button>
+          <button id="exportReportBtn" class="btn btn-secondary btn-sm" title="Copy Settlement Summary Report">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Report
+          </button>
+          <button id="topbarAddExpenseBtn" class="btn btn-primary btn-sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Expense
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Container -->
+      <main class="main-content">
+        <!-- Global KPI Strip -->
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Group Spend</div>
+            <div class="kpi-value-row">
+              <span id="kpiTotalExpenses" class="kpi-value">$0.00</span>
+              <span class="kpi-badge badge-neutral" id="kpiCurrencyBadge">USD</span>
+            </div>
+            <div class="kpi-subtext" id="kpiExpenseCount">0 recorded expenses</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Your Net Standing</div>
+            <div class="kpi-value-row">
+              <span id="kpiUserBalance" class="kpi-value">$0.00</span>
+              <span id="kpiUserStatusBadge" class="kpi-badge badge-neutral">Settled</span>
+            </div>
+            <div class="kpi-subtext" id="kpiUserStatusSubtext">Squared up</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Unoptimized Debt Edges</div>
+            <div class="kpi-value-row">
+              <span id="kpiOriginalDebtsCount" class="kpi-value">0</span>
+              <span class="kpi-badge badge-warning">Original</span>
+            </div>
+            <div class="kpi-subtext">Direct peer-to-peer debt pairs</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Minimized Settlements</div>
+            <div class="kpi-value-row">
+              <span id="kpiOptimizedCount" class="kpi-value">0</span>
+              <span id="kpiSavedBadge" class="kpi-badge badge-success">0%</span>
+            </div>
+            <div class="kpi-subtext">Payments required to settle all to zero</div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- TAB 1: OVERVIEW & ANALYTICS                                      -->
+        <!-- ================================================================ -->
+        <div id="tab-overview" class="tab-content-panel active">
+          <div class="overview-grid">
+            <!-- Left Column -->
+            <div>
+              <div class="panel-card">
+                <div class="panel-header">
+                  <h2 class="panel-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Member Balances &amp; Conservation
+                  </h2>
+                  <span class="kpi-badge badge-success" id="conservationStatusBadge">Sum = $0.00</span>
+                </div>
+                <div style="overflow-x: auto;">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Member</th>
+                        <th>Paid</th>
+                        <th>Share</th>
+                        <th>Net Balance</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="overviewBalancesTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="two-col-grid">
+                <div class="panel-card">
+                  <div class="panel-header">
+                    <h2 class="panel-title">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                      Paid vs. Share Breakdown
+                    </h2>
+                  </div>
+                  <div id="memberContributionChart"></div>
+                </div>
+
+                <div class="panel-card">
+                  <div class="panel-header">
+                    <h2 class="panel-title">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                      Spending by Category
+                    </h2>
+                  </div>
+                  <div id="categoryBreakdownContainer"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Members & Activity -->
+            <div>
+              <div class="panel-card">
+                <div class="panel-header">
+                  <h2 class="panel-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                    Group Participants
+                  </h2>
+                </div>
+                <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                  <input type="text" id="quickAddMemberInput" class="form-input" placeholder="Add person by name or email..." style="flex: 1; padding: 7px 10px;">
+                  <button id="quickAddMemberBtn" class="btn btn-primary btn-sm">Add</button>
+                </div>
+                <div id="groupMembersList" style="display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto;"></div>
+                <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: flex-end;">
+                  <button id="deleteGroupBtn" class="btn btn-outline-danger btn-sm" onclick="window.app.handleDeleteActiveGroup()">Delete Group</button>
+                </div>
+              </div>
+
+              <div class="panel-card">
+                <div class="panel-header">
+                  <h2 class="panel-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Audit Activity
+                  </h2>
+                </div>
+                <div id="activityLogsList" style="display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- TAB 2: EXPENSES LEDGER                                           -->
+        <!-- ================================================================ -->
+        <div id="tab-expenses" class="tab-content-panel">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2 class="panel-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                Expense History
+              </h2>
+              <button id="openAddExpenseModalBtn" class="btn btn-primary btn-sm">+ Add Expense</button>
+            </div>
+
+            <div class="expense-filters-bar">
+              <input type="text" id="expenseSearchInput" class="form-input" placeholder="Search expenses..." style="min-width: 220px; flex: 1; max-width: 300px;">
+              <select id="expenseCategoryFilter" class="form-select">
+                <option value="">All Categories</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Accommodation">Accommodation</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Utilities">Utilities</option>
+                <option value="Transportation">Transportation</option>
+                <option value="Other">Other</option>
+              </select>
+              <input type="date" id="expenseStartDate" class="form-input" title="From Date">
+              <input type="date" id="expenseEndDate" class="form-input" title="To Date">
+              <span style="font-size: 12px; color: var(--text-muted); margin-left: auto;" id="expensesCountText">0 expenses</span>
+            </div>
+
+            <div id="expensesListGrid" class="expenses-grid"></div>
+          </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- TAB 3: INTERACTIVE DEBT GRAPH                                    -->
+        <!-- ================================================================ -->
+        <div id="tab-visualizer" class="tab-content-panel">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2 class="panel-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                Debt Flow Network
+              </h2>
+              <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <select id="visualizerAlgoSelect" class="form-select">
+                  <option value="greedy_heap">Greedy Max-Heap (O(E + V log V))</option>
+                  <option value="ordered_multiset">Ordered Multiset Settlement</option>
+                  <option value="exact_dp">Exact Bitmask DP (Global Minimum)</option>
+                </select>
+                <div class="view-tabs">
+                  <button id="btnGraphOriginal" class="tab-btn active">Original Graph</button>
+                  <button id="btnGraphOptimized" class="tab-btn">Optimized Graph</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="graph-workspace">
+              <div class="canvas-container">
+                <div class="canvas-toolbar">
+                  <button class="canvas-tool-btn" onclick="window.app.graphVis && window.app.graphVis.zoomIn()" title="Zoom In">+</button>
+                  <button class="canvas-tool-btn" onclick="window.app.graphVis && window.app.graphVis.zoomOut()" title="Zoom Out">&minus;</button>
+                  <button class="canvas-tool-btn" onclick="window.app.graphVis && window.app.graphVis.resetView()" title="Reset Layout">Reset</button>
+                </div>
+                <canvas id="graphCanvas"></canvas>
+                <div class="canvas-legend">
+                  <div class="legend-item"><span class="legend-dot" style="background: #10b981;"></span><span>Creditor</span></div>
+                  <div class="legend-item"><span class="legend-dot" style="background: #f43f5e;"></span><span>Debtor</span></div>
+                  <div class="legend-item"><span class="legend-dot" style="background: #64748b;"></span><span>Settled</span></div>
+                  <div class="legend-item"><span class="legend-dot" style="background: #6366f1;"></span><span>Selected / Active</span></div>
+                </div>
+              </div>
+
+              <!-- Inspector Side Panel -->
+              <div class="inspector-panel">
+                <div style="font-size: 13px; font-weight: 700; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+                  Graph Inspector
+                </div>
+                <div id="graphInspectorBody" style="font-size: 12px; color: var(--text-secondary); line-height: 1.6;">
+                  Click any participant node or debt arrow on the graph to inspect incoming &amp; outgoing balances, or drag nodes to rearrange.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- TAB 4: ALGORITHM STUDIO                                          -->
+        <!-- ================================================================ -->
+        <div id="tab-studio" class="tab-content-panel">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2 class="panel-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Step-by-Step DSA Execution Studio
+              </h2>
+              <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <select id="studioAlgoSelect" class="form-select">
+                  <option value="greedy_heap">Algorithm 1: Greedy Max-Heap</option>
+                  <option value="ordered_multiset">Algorithm 2: Ordered Multiset</option>
+                  <option value="exact_dp">Algorithm 3: Exact Bitmask DP</option>
+                </select>
+                <select id="stepSpeedSelect" class="form-select" title="Playback Speed">
+                  <option value="0.5">0.5x Speed</option>
+                  <option value="1" selected>1.0x Speed</option>
+                  <option value="2">2.0x Speed</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Playback Bar -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
+              <div style="display: flex; gap: 8px;">
+                <button id="stepPlayPauseBtn" class="btn btn-primary btn-sm">Auto Play</button>
+                <button id="stepPrevBtn" class="btn btn-secondary btn-sm">&larr; Prev</button>
+                <button id="stepNextBtn" class="btn btn-secondary btn-sm">Next &rarr;</button>
+                <button id="stepResetBtn" class="btn btn-secondary btn-sm">Reset</button>
+              </div>
+              <div id="stepCounterDisplay" class="mono" style="font-size: 13px; font-weight: 600;">Step 0 of 0</div>
+            </div>
+
+            <div class="bar-track" style="height: 6px; margin-bottom: 14px;">
+              <div id="stepProgressBar" class="bar-fill" style="width: 0%; background: linear-gradient(90deg, var(--accent), var(--cyan));"></div>
+            </div>
+
+            <div id="stepNarrationBox" style="background: var(--bg-elevated); border-left: 3px solid var(--accent); padding: 12px 16px; border-radius: 0 6px 6px 0; font-size: 13px; color: var(--text-primary); margin-bottom: 18px;">
+              Use the playback controls to step through each heap extraction, multiset match, or DP component settlement.
+            </div>
+
+            <!-- Live Heaps -->
+            <div class="heaps-grid" style="margin-bottom: 18px;">
+              <div style="background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 14px;">
+                <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 8px;">
+                  <span style="color: var(--creditor);">Creditors Max-Heap</span>
+                  <span style="color: var(--text-muted);">Largest Credit at [0]</span>
+                </div>
+                <div id="creditorsHeapSlots" class="heap-array-view"></div>
+              </div>
+
+              <div style="background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 14px;">
+                <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 8px;">
+                  <span style="color: var(--debtor);">Debtors Max-Heap</span>
+                  <span style="color: var(--text-muted);">Largest Debt at [0]</span>
+                </div>
+                <div id="debtorsHeapSlots" class="heap-array-view"></div>
+              </div>
+            </div>
+
+            <!-- Live Balances & Complexity Card -->
+            <div class="two-col-grid">
+              <div style="background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 14px;">
+                <div style="font-size: 12px; font-weight: 700; margin-bottom: 8px;">Remaining Balances at Current Step</div>
+                <div id="studioLiveBalances" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+              </div>
+
+              <div style="background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 14px;">
+                <div style="font-size: 12px; font-weight: 700; margin-bottom: 8px;">Settled Transactions So Far</div>
+                <div id="studioSettledSoFar" style="display: flex; flex-direction: column; gap: 6px; font-size: 12px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- TAB 5: ALGORITHM BENCHMARKS                                      -->
+        <!-- ================================================================ -->
+        <div id="tab-benchmark" class="tab-content-panel">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2 class="panel-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                Multi-Algorithm Performance Comparison
+              </h2>
+              <button id="reRunBenchmarkBtn" class="btn btn-secondary btn-sm">Re-run Benchmark</button>
+            </div>
+
+            <div id="benchmarkInsightBox" style="background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; font-size: 13px;">
+              Running benchmark...
+            </div>
+
+            <div id="benchmarkCardsGrid" class="benchmark-cards-grid"></div>
+          </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- TAB 6: SETTLEMENT ACTION CENTER                                  -->
+        <!-- ================================================================ -->
+        <div id="tab-settlements" class="tab-content-panel">
+          <div class="settlements-grid">
+            <div class="panel-card">
+              <div class="panel-header">
+                <h2 class="panel-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  Recommended Settlement Plan
+                </h2>
+                <span class="kpi-badge badge-success" id="settlementPlanCountBadge">0 payments</span>
+              </div>
+              <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 14px;">
+                Balances are only updated after you explicitly confirm a completed payment.
+              </p>
+              <div id="proposedSettlementsList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <h2 class="panel-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  Confirmed Settlements Audit Trail
+                </h2>
+                <span class="kpi-badge badge-neutral" id="completedCountBadge">0 completed</span>
+              </div>
+              <div id="completedSettlementsList" style="display: flex; flex-direction: column; gap: 10px; max-height: 460px; overflow-y: auto;"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- MODAL: ADD / EDIT EXPENSE                                            -->
+  <!-- ==================================================================== -->
+  <div id="modalAddExpense" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="expenseModalTitle">+ Add Group Expense</h3>
+        <button class="modal-close" onclick="window.app.closeModals()">&times;</button>
+      </div>
+
+      <form id="formAddExpense" onsubmit="event.preventDefault(); window.app.handleSaveExpense();">
+        <input type="hidden" id="expEditId" value="">
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label class="form-label">Expense Title</label>
+          <input type="text" id="expTitle" class="form-input" placeholder="e.g. Hotel Stay, Dinner, Cab..." required>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;">
+          <div class="form-group" style="flex: 1; min-width: 130px;">
+            <label class="form-label">Total Amount (<span id="expCurrencySymbol">$</span>)</label>
+            <input type="number" id="expAmount" class="form-input" placeholder="0.00" min="0.01" step="0.01" required>
+          </div>
+          <div class="form-group" style="flex: 1; min-width: 130px;">
+            <label class="form-label">Category</label>
+            <select id="expCategory" class="form-select">
+              <option value="Food">Food</option>
+              <option value="Travel">Travel</option>
+              <option value="Accommodation">Accommodation</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Utilities">Utilities</option>
+              <option value="Transportation">Transportation</option>
+              <option value="Other" selected>Other</option>
+            </select>
+          </div>
+          <div class="form-group" style="flex: 1; min-width: 130px;">
+            <label class="form-label">Date</label>
+            <input type="date" id="expDate" class="form-input">
+          </div>
+        </div>
+
+        <div class="form-group" style="background: var(--bg-elevated); padding: 12px; border-radius: 8px; margin-bottom: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <label class="form-label" style="margin: 0;">Who Paid?</label>
+            <label style="font-size: 11px; color: var(--accent); cursor: pointer;">
+              <input type="checkbox" id="chkMultiPayer" onchange="window.app.toggleMultiPayer()"> Multiple Payers
+            </label>
+          </div>
+          <div id="singlePayerContainer">
+            <select id="expSinglePayer" class="form-select"></select>
+          </div>
+          <div id="multiPayerContainer" style="display: none; flex-direction: column; gap: 6px;"></div>
+        </div>
+
+        <div class="form-group" style="background: var(--bg-elevated); padding: 12px; border-radius: 8px; margin-bottom: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <label class="form-label" style="margin: 0;">Split Method</label>
+            <select id="expSplitType" class="form-select" style="width: auto; font-size: 12px; padding: 4px 8px;" onchange="window.app.renderSplitInputs()">
+              <option value="equal">Split Equally</option>
+              <option value="percentage">Percentage Split (%)</option>
+              <option value="exact">Exact Amounts</option>
+              <option value="shares">Shares / Weights</option>
+            </select>
+          </div>
+          <div id="splitMembersInputsContainer" style="display: flex; flex-direction: column; gap: 6px;"></div>
+        </div>
+
+        <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 12px; flex-wrap: wrap;">
+          <label style="font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; cursor: pointer;">
+            <input type="checkbox" id="expRecurring" onchange="document.getElementById('expRecurrenceInterval').style.display = this.checked ? 'inline-block' : 'none'">
+            Recurring Expense
+          </label>
+          <select id="expRecurrenceInterval" class="form-select" style="display: none; padding: 4px 8px; font-size: 12px;">
+            <option value="monthly">Monthly</option>
+            <option value="weekly">Weekly</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label class="form-label">Notes (Optional)</label>
+          <input type="text" id="expNotes" class="form-input" placeholder="Receipt details or comments...">
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" class="btn btn-secondary" onclick="window.app.closeModals()">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="expSubmitBtn">Save Expense</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- MODAL: NEW GROUP                                                     -->
+  <!-- ==================================================================== -->
+  <div id="modalNewGroup" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">+ Create New Group</h3>
+        <button class="modal-close" onclick="window.app.closeModals()">&times;</button>
+      </div>
+      <form onsubmit="event.preventDefault(); window.app.handleCreateGroup();">
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label class="form-label">Group Name</label>
+          <input type="text" id="newGroupName" class="form-input" placeholder="e.g. Manali Trip, Flat 304, Office Team..." required>
+        </div>
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label class="form-label">Your Name (Group Admin)</label>
+          <input type="text" id="newGroupCreatorName" class="form-input" placeholder="e.g. Harsh (creates a fresh workspace for your group)">
+          <label style="font-size: 11px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; margin-top: 4px; cursor: pointer;">
+            <input type="checkbox" id="chkFreshWorkspace" checked>
+            Start a completely fresh workspace (hide sample demo groups)
+          </label>
+        </div>
+        <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+          <div class="form-group" style="flex: 1;">
+            <label class="form-label">Category</label>
+            <select id="newGroupCategory" class="form-select">
+              <option value="Trip">Trip &amp; Vacation</option>
+              <option value="Home">Home &amp; Roommates</option>
+              <option value="Office">Office &amp; Team</option>
+              <option value="Friends">Friends &amp; Hangout</option>
+            </select>
+          </div>
+          <div class="form-group" style="flex: 1;">
+            <label class="form-label">Currency</label>
+            <select id="newGroupCurrency" class="form-select">
+              <option value="USD">USD ($)</option>
+              <option value="INR">INR (₹)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="CAD">CAD (C$)</option>
+              <option value="AUD">AUD (A$)</option>
+              <option value="JPY">JPY (¥)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label class="form-label">Description (Optional)</label>
+          <input type="text" id="newGroupDesc" class="form-input" placeholder="Shared trip or household expenses...">
+        </div>
+        <div class="form-group" style="background: var(--bg-elevated); padding: 12px; border-radius: 8px; margin-bottom: 16px;">
+          <label class="form-label" style="margin-bottom: 4px;">Other Group Members (comma-separated or add one by one)</label>
+          <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+            <input type="text" id="newGroupPersonNameInput" class="form-input" placeholder="e.g. Meet, Yash, Dev" style="flex: 1; padding: 6px 10px;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="window.app.addCustomMemberToNewGroup()">+ Add</button>
+          </div>
+          <div id="newGroupCustomMembersChips" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" class="btn btn-secondary" onclick="window.app.closeModals()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Group</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- MODAL: JOIN GROUP BY INVITE CODE                                     -->
+  <!-- ==================================================================== -->
+  <div id="modalJoinGroup" class="modal-overlay">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Join Shared Group</h3>
+        <button class="modal-close" onclick="window.app.closeModals()">&times;</button>
+      </div>
+      <form onsubmit="event.preventDefault(); window.app.handleJoinGroup();">
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label class="form-label">Group Invite Code</label>
+          <input type="text" id="joinGroupCodeInput" class="form-input mono" placeholder="e.g. CFM-A1B2C3" style="text-transform: uppercase;" required>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" class="btn btn-secondary" onclick="window.app.closeModals()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Join Group</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- MODAL: ACCOUNT (SIGN IN / REGISTER / PROFILE)                        -->
+  <!-- ==================================================================== -->
+  <div id="modalAuth" class="modal-overlay">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Account &amp; Profile</h3>
+        <button class="modal-close" onclick="window.app.closeModals()">&times;</button>
+      </div>
+
+      <div class="view-tabs" style="width: 100%; margin-bottom: 16px;">
+        <button type="button" class="tab-btn active" id="authTabSignIn" onclick="window.app.switchAuthTab('signin')" style="flex: 1;">Sign In</button>
+        <button type="button" class="tab-btn" id="authTabRegister" onclick="window.app.switchAuthTab('register')" style="flex: 1;">Create Account</button>
+        <button type="button" class="tab-btn" id="authTabProfile" onclick="window.app.switchAuthTab('profile')" style="flex: 1;">My Profile</button>
+      </div>
+
+      <form id="authSignInForm" onsubmit="event.preventDefault(); window.app.handleSignIn();">
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="loginEmailInput" class="form-input" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label class="form-label">Password</label>
+          <input type="password" id="loginPasswordInput" class="form-input" placeholder="Password" required>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" class="btn btn-secondary" onclick="window.app.closeModals()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Sign In</button>
+        </div>
+      </form>
+
+      <form id="authRegisterForm" style="display: none;" onsubmit="event.preventDefault(); window.app.handleRegister();">
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="regNameInput" class="form-input" placeholder="e.g. Harsh Patel" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="regEmailInput" class="form-input" placeholder="harsh@example.com" required>
+        </div>
+        <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+          <div class="form-group" style="flex: 2;">
+            <label class="form-label">Password</label>
+            <input type="password" id="regPasswordInput" class="form-input" placeholder="Create password" required>
+          </div>
+          <div class="form-group" style="flex: 1;">
+            <label class="form-label">Currency</label>
+            <select id="regCurrencyInput" class="form-select">
+              <option value="USD">USD ($)</option>
+              <option value="INR">INR (₹)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" class="btn btn-secondary" onclick="window.app.closeModals()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Account</button>
+        </div>
+      </form>
+
+      <form id="authProfileForm" style="display: none;" onsubmit="event.preventDefault(); window.app.handleUpdateProfile();">
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label class="form-label">Display Name</label>
+          <input type="text" id="profileNameInput" class="form-input" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label class="form-label">Email</label>
+          <input type="text" id="profileEmailInput" class="form-input" disabled style="opacity: 0.7;">
+        </div>
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label class="form-label">Default Currency</label>
+          <select id="profileCurrencyInput" class="form-select">
+            <option value="USD">USD ($)</option>
+            <option value="INR">INR (₹)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+          </select>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 10px;">
+          <button type="button" class="btn btn-outline-danger" onclick="window.app.handleLogout()">Log Out</button>
+          <button type="submit" class="btn btn-primary">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- MODAL: BACKEND CONNECTION INFO                                       -->
+  <!-- ==================================================================== -->
+  <div id="modalBackendInfo" class="modal-overlay">
+    <div class="modal-card" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="backendModalTitle">Backend Connection</h3>
+        <button class="modal-close" onclick="window.app.closeModals()">&times;</button>
+      </div>
+      <div id="backendModalBody" style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;"></div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
+        <button type="button" class="btn btn-primary" onclick="window.app.closeModals()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- SLIDE-OVER AI FINANCIAL COPILOT DRAWER                               -->
+  <!-- ==================================================================== -->
+  <aside id="copilotDrawer" class="copilot-drawer" aria-label="AI Financial Copilot">
+    <div class="copilot-header">
+      <div class="copilot-title-wrap">
+        <div class="copilot-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.5L18.5 9.4l-4.6 1.9L12 16l-1.9-4.7L5.5 9.4l4.6-1.9z"/><path d="M19 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg>
+        </div>
+        <div>
+          <div class="copilot-title">AI Financial Copilot</div>
+          <div class="copilot-subtitle">Live ledger reasoning &amp; settlement assistant</div>
+        </div>
+      </div>
+      <button id="copilotCloseBtn" class="modal-close" title="Close Copilot">&times;</button>
+    </div>
+
+    <div id="copilotStatusCard" class="copilot-status-card">
+      <div class="copilot-status-heading">Current Standing</div>
+      <div>Select a group to inspect your personalized next step.</div>
+    </div>
+
+    <div id="copilotPrompts" class="copilot-prompts">
+      <button type="button" class="copilot-prompt-chip" data-prompt="What am I supposed to do next?">What should I do?</button>
+      <button type="button" class="copilot-prompt-chip" data-prompt="Explain my group's settlement plan">Settlement plan</button>
+      <button type="button" class="copilot-prompt-chip" data-prompt="Compare Greedy vs Exact DP algorithms">Compare algorithms</button>
+      <button type="button" class="copilot-prompt-chip" data-prompt="Where are we spending the most?">Spending insights</button>
+      <button type="button" class="copilot-prompt-chip" data-prompt="How do I create a fresh group?">How to use</button>
+    </div>
+
+    <div id="copilotMessages" class="copilot-messages">
+      <div class="copilot-msg assistant">Ask me anything about your group's balances, who you need to pay or collect from, spending categories, or how Greedy Heap, Multiset, and Exact DP compare.</div>
+    </div>
+
+    <form id="copilotForm" class="copilot-input-bar" onsubmit="event.preventDefault(); window.app && window.app.sendCopilotMessage();">
+      <input type="text" id="copilotInput" class="form-input" placeholder="Ask: What am I supposed to do?" autocomplete="off">
+      <button type="submit" id="copilotSendBtn" class="btn btn-primary btn-sm">Ask</button>
+    </form>
+  </aside>
+
+  <script src="/static/js/graph_visualizer.js"></script>
+  <script src="/static/js/heap_visualizer.js"></script>
+  <script src="/static/js/local_fallback.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
