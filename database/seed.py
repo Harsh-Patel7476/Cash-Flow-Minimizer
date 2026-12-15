@@ -2,10 +2,10 @@
 Seed script to initialize and populate the SQLite database with realistic fintech demo data.
 """
 
-from datetime import datetime, timedelta
+from datetime import timedelta
 from database.models import (
     db, User, Group, GroupMember, Category, Expense,
-    ExpensePayer, ExpenseSplit, Settlement, ActivityLog, to_cents
+    ExpensePayer, ExpenseSplit, Settlement, ActivityLog, to_cents, utc_now
 )
 
 CATEGORIES = [
@@ -83,7 +83,7 @@ def seed_database(app):
         db.session.commit()
 
         # Expenses for Goa Trip
-        now = datetime.utcnow()
+        now = utc_now()
 
         # Expense 1: Airbnb Villa ($500.00) - Multi-Payer (Alice paid $300, Bob paid $200), split equally among all 5 ($100 each)
         exp1 = Expense(
